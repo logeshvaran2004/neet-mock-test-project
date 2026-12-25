@@ -15,7 +15,6 @@ async function db(path: string, init: RequestInit = {}) {
     ...init,
     headers: {
       apikey: SUPABASE_KEY,
-      Authorization: `Bearer ${SUPABASE_KEY}`,
       'Content-Type': 'application/json',
       ...(init.headers || {})
     }
