@@ -2,19 +2,16 @@ services:
   - type: web
     name: neet-mock-api
     runtime: node
-    plan: starter
+    plan: free
     buildCommand: npm ci && npm run build
     startCommand: npm start
+    healthCheckPath: /api/health
     envVars:
       - key: NODE_VERSION
         value: 22.13.0
-      - key: DB
-        value: /var/data/neet.db
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
       - key: FRONTEND_ORIGIN
         value: https://neetmock.netlify.app
-      - key: ANTHROPIC_API_KEY
-        sync: false
-    disk:
-      name: neet-mock-data
-      mountPath: /var/data
-      sizeGB: 1
